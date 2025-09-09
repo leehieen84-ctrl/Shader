@@ -1,0 +1,35 @@
+-- Shader giả lập bằng post-processing effects
+local Lighting = game:GetService("Lighting")
+
+-- Xóa hiệu ứng cũ (nếu có)
+for _, effect in pairs(Lighting:GetChildren()) do
+	if effect:IsA("PostEffect") then
+		effect:Destroy()
+	end
+end
+
+-- Bloom (ánh sáng lan)
+local bloom = Instance.new("BloomEffect")
+bloom.Intensity = 0.5
+bloom.Threshold = 0.8
+bloom.Size = 24
+bloom.Parent = Lighting
+
+-- ColorCorrection (chỉnh màu)
+local color = Instance.new("ColorCorrectionEffect")
+color.Saturation = 0.2
+color.Contrast = 0.1
+color.Brightness = 0.05
+color.TintColor = Color3.fromRGB(255, 240, 220) -- ánh sáng ấm
+color.Parent = Lighting
+
+-- SunRays (tia nắng)
+local sun = Instance.new("SunRaysEffect")
+sun.Intensity = 0.2
+sun.Spread = 1
+sun.Parent = Lighting
+
+-- Blur nhẹ (tạo chiều sâu)
+local blur = Instance.new("BlurEffect")
+blur.Size = 2
+blur.Parent = Lighting
